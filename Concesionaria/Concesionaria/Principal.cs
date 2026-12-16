@@ -1053,5 +1053,11 @@ namespace Concesionaria
             FrmResumenProveedor frm = new FrmResumenProveedor();
             frm.Show();
         }
+
+        private void toolStripMenuItem13_Click(object sender, EventArgs e)
+        {
+            FrmListadoOrdenPago frm = new FrmListadoOrdenPago();
+            frm.Show();
+        }
     }
 }

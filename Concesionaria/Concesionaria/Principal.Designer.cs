@@ -150,10 +150,11 @@
             this.btnDistancia = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton7 = new System.Windows.Forms.ToolStripButton();
             this.btnProximosVto = new System.Windows.Forms.ToolStripButton();
+            this.btnResumenDeudda = new System.Windows.Forms.ToolStripButton();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
-            this.btnResumenDeudda = new System.Windows.Forms.ToolStripButton();
+            this.toolStripMenuItem13 = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip.SuspendLayout();
             this.toolStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
@@ -596,6 +597,7 @@
             this.efectivosAPagarToolStripMenuItem,
             this.gastosGeneralesToolStripMenuItem,
             this.interesesPagadosToolStripMenuItem,
+            this.toolStripMenuItem13,
             this.toolStripMenuItem4,
             this.menuPrendas,
             this.toolStripMenuItem5,
@@ -1199,6 +1201,16 @@
             this.btnProximosVto.Text = "Proximos Vencimientos";
             this.btnProximosVto.Click += new System.EventHandler(this.btnProximosVto_Click);
             // 
+            // btnResumenDeudda
+            // 
+            this.btnResumenDeudda.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.btnResumenDeudda.Image = ((System.Drawing.Image)(resources.GetObject("btnResumenDeudda.Image")));
+            this.btnResumenDeudda.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.btnResumenDeudda.Name = "btnResumenDeudda";
+            this.btnResumenDeudda.Size = new System.Drawing.Size(36, 36);
+            this.btnResumenDeudda.Text = "toolStripButton8";
+            this.btnResumenDeudda.Click += new System.EventHandler(this.btnResumenDeudda_Click);
+            // 
             // statusStrip
             // 
             this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -1215,15 +1227,12 @@
             this.toolStripStatusLabel.Size = new System.Drawing.Size(39, 17);
             this.toolStripStatusLabel.Text = "Status";
             // 
-            // btnResumenDeudda
+            // toolStripMenuItem13
             // 
-            this.btnResumenDeudda.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.btnResumenDeudda.Image = ((System.Drawing.Image)(resources.GetObject("btnResumenDeudda.Image")));
-            this.btnResumenDeudda.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.btnResumenDeudda.Name = "btnResumenDeudda";
-            this.btnResumenDeudda.Size = new System.Drawing.Size(36, 36);
-            this.btnResumenDeudda.Text = "toolStripButton8";
-            this.btnResumenDeudda.Click += new System.EventHandler(this.btnResumenDeudda_Click);
+            this.toolStripMenuItem13.Name = "toolStripMenuItem13";
+            this.toolStripMenuItem13.Size = new System.Drawing.Size(224, 22);
+            this.toolStripMenuItem13.Text = "Orden de Pago";
+            this.toolStripMenuItem13.Click += new System.EventHandler(this.toolStripMenuItem13_Click);
             // 
             // Principal
             // 
@@ -1376,6 +1385,7 @@
         private System.Windows.Forms.ToolStripMenuItem listadoDePróximosVencimientosToolStripMenuItem;
         private System.Windows.Forms.ToolStripButton btnProximosVto;
         private System.Windows.Forms.ToolStripButton btnResumenDeudda;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem13;
     }
 }
 

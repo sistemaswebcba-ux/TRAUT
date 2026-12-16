@@ -64,5 +64,24 @@ namespace Concesionaria
             FrmDetalleDeudaProveedor frm = new FrmDetalleDeudaProveedor();
             frm.Show();
         }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            string Vencimiento = "";
+            string Nombre = "";
+            string Saldo = "";
+            string FechaReporte = "Fecha " + DateTime.Now.ToShortDateString();
+            cReporte reporte = new Clases.cReporte();
+            reporte.Borrar();
+            for (int i = 0; i  < Grilla.Rows.Count -1 ; i ++)
+            {
+                Vencimiento = Grilla.Rows[i].Cells[1].Value.ToString();
+                Nombre = Grilla.Rows[i].Cells[2].Value.ToString();
+                Saldo = Grilla.Rows[i].Cells[3].Value.ToString();
+                reporte.Insertar(i + 1, Vencimiento, Nombre, Saldo, FechaReporte, "", "", "", "", "", "", "", "", "", "");
+            }
+            FrmReporteResumen frm = new FrmReporteResumen();
+            frm.Show();
+        }
     }
 }

@@ -59,6 +59,7 @@ namespace Concesionaria
             tbDetalle = fun.TablaaMiles(tbDetalle, "Importe");
             Grilla.DataSource = tbDetalle;
             fun.AnchoColumnas(Grilla, Col);
+            btnRegistrar.Enabled = false;
         }
 
         private void CargarProveedor(Int32 CodProveedor)

@@ -48,12 +48,14 @@
             this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.Grilla = new System.Windows.Forms.DataGridView();
+            this.btnImprimir = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Grilla)).BeginInit();
             this.SuspendLayout();
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.btnImprimir);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.txtTotal);
             this.groupBox1.Controls.Add(this.checkVencidos);
@@ -109,7 +111,7 @@
             // 
             // txtNumeroCheque
             // 
-            this.txtNumeroCheque.Location = new System.Drawing.Point(879, 24);
+            this.txtNumeroCheque.Location = new System.Drawing.Point(852, 23);
             this.txtNumeroCheque.Name = "txtNumeroCheque";
             this.txtNumeroCheque.Size = new System.Drawing.Size(120, 23);
             this.txtNumeroCheque.TabIndex = 77;
@@ -117,7 +119,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(815, 24);
+            this.label2.Location = new System.Drawing.Point(788, 24);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(58, 17);
             this.label2.TabIndex = 76;
@@ -125,9 +127,9 @@
             // 
             // txtApellido
             // 
-            this.txtApellido.Location = new System.Drawing.Point(636, 24);
+            this.txtApellido.Location = new System.Drawing.Point(629, 24);
             this.txtApellido.Name = "txtApellido";
-            this.txtApellido.Size = new System.Drawing.Size(173, 23);
+            this.txtApellido.Size = new System.Drawing.Size(139, 23);
             this.txtApellido.TabIndex = 75;
             // 
             // label1
@@ -176,7 +178,7 @@
             // btnAbrir
             // 
             this.btnAbrir.Image = global::Concesionaria.Properties.Resources.carpeta;
-            this.btnAbrir.Location = new System.Drawing.Point(1137, 24);
+            this.btnAbrir.Location = new System.Drawing.Point(1098, 24);
             this.btnAbrir.Name = "btnAbrir";
             this.btnAbrir.Size = new System.Drawing.Size(34, 24);
             this.btnAbrir.TabIndex = 59;
@@ -195,7 +197,7 @@
             // btnEliminar
             // 
             this.btnEliminar.Image = global::Concesionaria.Properties.Resources.cancel;
-            this.btnEliminar.Location = new System.Drawing.Point(1097, 24);
+            this.btnEliminar.Location = new System.Drawing.Point(1058, 23);
             this.btnEliminar.Name = "btnEliminar";
             this.btnEliminar.Size = new System.Drawing.Size(34, 24);
             this.btnEliminar.TabIndex = 51;
@@ -206,7 +208,7 @@
             // btnCobrar
             // 
             this.btnCobrar.Image = global::Concesionaria.Properties.Resources.money_euro;
-            this.btnCobrar.Location = new System.Drawing.Point(1057, 24);
+            this.btnCobrar.Location = new System.Drawing.Point(1018, 23);
             this.btnCobrar.Name = "btnCobrar";
             this.btnCobrar.Size = new System.Drawing.Size(34, 24);
             this.btnCobrar.TabIndex = 50;
@@ -217,7 +219,7 @@
             // button3
             // 
             this.button3.Image = global::Concesionaria.Properties.Resources.zoom;
-            this.button3.Location = new System.Drawing.Point(1017, 24);
+            this.button3.Location = new System.Drawing.Point(978, 22);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(34, 24);
             this.button3.TabIndex = 48;
@@ -251,6 +253,16 @@
             this.Grilla.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.Grilla.Size = new System.Drawing.Size(1161, 437);
             this.Grilla.TabIndex = 0;
+            // 
+            // btnImprimir
+            // 
+            this.btnImprimir.Image = global::Concesionaria.Properties.Resources.printer;
+            this.btnImprimir.Location = new System.Drawing.Point(1136, 24);
+            this.btnImprimir.Name = "btnImprimir";
+            this.btnImprimir.Size = new System.Drawing.Size(34, 24);
+            this.btnImprimir.TabIndex = 81;
+            this.btnImprimir.UseVisualStyleBackColor = true;
+            this.btnImprimir.Click += new System.EventHandler(this.btnImprimir_Click);
             // 
             // FrmListadoChequeCobrar
             // 
@@ -294,5 +306,6 @@
         private System.Windows.Forms.CheckBox checkVencidos;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox txtTotal;
+        private System.Windows.Forms.Button btnImprimir;
     }
 }

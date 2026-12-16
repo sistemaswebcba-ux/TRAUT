@@ -189,5 +189,47 @@ namespace Concesionaria
             FrmCobroCheque2 frm = new FrmCobroCheque2();
             frm.Show();
         }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            if (Grilla.Rows.Count <1)
+            {
+                MessageBox.Show("no hay registros");
+                return;
+            }
+
+            string Fecha = "";
+            string NroCheque = "";
+            string Banco = "";
+            string Importe = "";
+            string Cliente = "";
+            string Entregado = "";
+            string Vencimiento = "";
+            string FechaReporte ="Fecha " + DateTime.Now.ToShortDateString();
+            cReporte reporte = new cReporte();
+            reporte.Borrar();
+            for (int i = 0; i < Grilla.Rows.Count -1; i++)
+            {
+                Fecha = Grilla.Rows[i].Cells[1].Value.ToString();
+                if (Fecha.Length >10)
+                {
+                    Fecha = Fecha.Substring(0, 10);
+                }
+                NroCheque = Grilla.Rows[i].Cells[2].Value.ToString();
+                Banco = Grilla.Rows[i].Cells[3].Value.ToString();
+                Importe = Grilla.Rows[i].Cells[4].Value.ToString();
+                Cliente = Grilla.Rows[i].Cells[7].Value.ToString();
+                Entregado = Grilla.Rows[i].Cells[9].Value.ToString();
+                Vencimiento = Grilla.Rows[i].Cells[10].Value.ToString();
+                if (Vencimiento.Length > 10)
+                {
+                    Vencimiento = Vencimiento.Substring(0, 10);
+                }
+                reporte.Insertar(i + 1, Fecha, NroCheque, Banco, Importe, Cliente, Entregado, Vencimiento, FechaReporte, "", "", "", "", "", "");
+            }
+
+            FrmReporteListadoCheque frm = new FrmReporteListadoCheque();
+            frm.Show();
+        }
     }
 }
