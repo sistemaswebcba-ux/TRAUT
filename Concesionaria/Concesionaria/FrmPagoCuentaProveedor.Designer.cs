@@ -39,11 +39,11 @@
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.button2 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.btnAgregarCliente = new System.Windows.Forms.Button();
+            this.btnQuitarChequeCobrar = new System.Windows.Forms.Button();
+            this.btnAgregarChequeCobrar = new System.Windows.Forms.Button();
             this.txtImporteCheque = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.txtCodCheque = new System.Windows.Forms.TextBox();
+            this.txtCodChequeCobrar = new System.Windows.Forms.TextBox();
             this.Grilla = new System.Windows.Forms.DataGridView();
             this.txtSaldo = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -56,11 +56,13 @@
             this.txtProveedor = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.btnGuardar = new System.Windows.Forms.Button();
+            this.GrillaChequeCobrar = new System.Windows.Forms.DataGridView();
             this.groupBox1.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Grilla)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.GrillaChequeCobrar)).BeginInit();
             this.SuspendLayout();
             // 
             // groupBox1
@@ -83,7 +85,7 @@
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(12, 12);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(619, 508);
+            this.groupBox1.Size = new System.Drawing.Size(619, 543);
             this.groupBox1.TabIndex = 3;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Registrar Pago Cuenta Proveedor";
@@ -110,10 +112,10 @@
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Controls.Add(this.tabPage3);
-            this.tabControl1.Location = new System.Drawing.Point(42, 351);
+            this.tabControl1.Location = new System.Drawing.Point(42, 332);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(571, 115);
+            this.tabControl1.Size = new System.Drawing.Size(571, 162);
             this.tabControl1.TabIndex = 84;
             // 
             // tabPage1
@@ -158,52 +160,52 @@
             // tabPage3
             // 
             this.tabPage3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
+            this.tabPage3.Controls.Add(this.GrillaChequeCobrar);
             this.tabPage3.Controls.Add(this.button2);
-            this.tabPage3.Controls.Add(this.button4);
-            this.tabPage3.Controls.Add(this.btnAgregarCliente);
+            this.tabPage3.Controls.Add(this.btnQuitarChequeCobrar);
+            this.tabPage3.Controls.Add(this.btnAgregarChequeCobrar);
             this.tabPage3.Controls.Add(this.txtImporteCheque);
             this.tabPage3.Controls.Add(this.label6);
-            this.tabPage3.Controls.Add(this.txtCodCheque);
+            this.tabPage3.Controls.Add(this.txtCodChequeCobrar);
             this.tabPage3.Location = new System.Drawing.Point(4, 25);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Size = new System.Drawing.Size(563, 86);
+            this.tabPage3.Size = new System.Drawing.Size(563, 133);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Cheque";
             // 
             // button2
             // 
             this.button2.Image = global::Concesionaria.Properties.Resources.carpeta;
-            this.button2.Location = new System.Drawing.Point(237, 13);
+            this.button2.Location = new System.Drawing.Point(179, 8);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(40, 29);
             this.button2.TabIndex = 85;
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
-            // button4
+            // btnQuitarChequeCobrar
             // 
-            this.button4.Image = ((System.Drawing.Image)(resources.GetObject("button4.Image")));
-            this.button4.Location = new System.Drawing.Point(454, 12);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(40, 29);
-            this.button4.TabIndex = 84;
-            this.button4.UseVisualStyleBackColor = true;
-            this.button4.Visible = false;
+            this.btnQuitarChequeCobrar.Image = ((System.Drawing.Image)(resources.GetObject("btnQuitarChequeCobrar.Image")));
+            this.btnQuitarChequeCobrar.Location = new System.Drawing.Point(179, 46);
+            this.btnQuitarChequeCobrar.Name = "btnQuitarChequeCobrar";
+            this.btnQuitarChequeCobrar.Size = new System.Drawing.Size(40, 29);
+            this.btnQuitarChequeCobrar.TabIndex = 84;
+            this.btnQuitarChequeCobrar.UseVisualStyleBackColor = true;
             // 
-            // btnAgregarCliente
+            // btnAgregarChequeCobrar
             // 
-            this.btnAgregarCliente.Image = ((System.Drawing.Image)(resources.GetObject("btnAgregarCliente.Image")));
-            this.btnAgregarCliente.Location = new System.Drawing.Point(408, 13);
-            this.btnAgregarCliente.Name = "btnAgregarCliente";
-            this.btnAgregarCliente.Size = new System.Drawing.Size(40, 29);
-            this.btnAgregarCliente.TabIndex = 83;
-            this.btnAgregarCliente.UseVisualStyleBackColor = true;
-            this.btnAgregarCliente.Visible = false;
+            this.btnAgregarChequeCobrar.Image = ((System.Drawing.Image)(resources.GetObject("btnAgregarChequeCobrar.Image")));
+            this.btnAgregarChequeCobrar.Location = new System.Drawing.Point(133, 43);
+            this.btnAgregarChequeCobrar.Name = "btnAgregarChequeCobrar";
+            this.btnAgregarChequeCobrar.Size = new System.Drawing.Size(40, 29);
+            this.btnAgregarChequeCobrar.TabIndex = 83;
+            this.btnAgregarChequeCobrar.UseVisualStyleBackColor = true;
+            this.btnAgregarChequeCobrar.Click += new System.EventHandler(this.btnAgregarChequeCobrar_Click);
             // 
             // txtImporteCheque
             // 
             this.txtImporteCheque.Enabled = false;
-            this.txtImporteCheque.Location = new System.Drawing.Point(131, 15);
+            this.txtImporteCheque.Location = new System.Drawing.Point(73, 13);
             this.txtImporteCheque.Name = "txtImporteCheque";
             this.txtImporteCheque.Size = new System.Drawing.Size(100, 23);
             this.txtImporteCheque.TabIndex = 82;
@@ -211,21 +213,21 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(70, 15);
+            this.label6.Location = new System.Drawing.Point(12, 13);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(55, 17);
             this.label6.TabIndex = 81;
             this.label6.Text = "Importe";
             // 
-            // txtCodCheque
+            // txtCodChequeCobrar
             // 
-            this.txtCodCheque.BackColor = System.Drawing.Color.Red;
-            this.txtCodCheque.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtCodCheque.Location = new System.Drawing.Point(16, 15);
-            this.txtCodCheque.Name = "txtCodCheque";
-            this.txtCodCheque.Size = new System.Drawing.Size(51, 23);
-            this.txtCodCheque.TabIndex = 80;
-            this.txtCodCheque.Visible = false;
+            this.txtCodChequeCobrar.BackColor = System.Drawing.Color.Red;
+            this.txtCodChequeCobrar.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.txtCodChequeCobrar.Location = new System.Drawing.Point(16, 49);
+            this.txtCodChequeCobrar.Name = "txtCodChequeCobrar";
+            this.txtCodChequeCobrar.Size = new System.Drawing.Size(51, 23);
+            this.txtCodChequeCobrar.TabIndex = 80;
+            this.txtCodChequeCobrar.Visible = false;
             // 
             // Grilla
             // 
@@ -234,7 +236,7 @@
             this.Grilla.Name = "Grilla";
             this.Grilla.ReadOnly = true;
             this.Grilla.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.Grilla.Size = new System.Drawing.Size(558, 135);
+            this.Grilla.Size = new System.Drawing.Size(558, 128);
             this.Grilla.TabIndex = 83;
             // 
             // txtSaldo
@@ -327,7 +329,7 @@
             // 
             // btnGuardar
             // 
-            this.btnGuardar.Location = new System.Drawing.Point(46, 465);
+            this.btnGuardar.Location = new System.Drawing.Point(46, 500);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(75, 37);
             this.btnGuardar.TabIndex = 6;
@@ -335,11 +337,19 @@
             this.btnGuardar.UseVisualStyleBackColor = true;
             this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
             // 
+            // GrillaChequeCobrar
+            // 
+            this.GrillaChequeCobrar.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.GrillaChequeCobrar.Location = new System.Drawing.Point(225, 13);
+            this.GrillaChequeCobrar.Name = "GrillaChequeCobrar";
+            this.GrillaChequeCobrar.Size = new System.Drawing.Size(329, 104);
+            this.GrillaChequeCobrar.TabIndex = 86;
+            // 
             // FrmPagoCuentaProveedor
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(636, 531);
+            this.ClientSize = new System.Drawing.Size(636, 567);
             this.Controls.Add(this.groupBox1);
             this.Name = "FrmPagoCuentaProveedor";
             this.Text = "FrmPagoCuentaProveedor";
@@ -352,6 +362,7 @@
             this.tabPage3.ResumeLayout(false);
             this.tabPage3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Grilla)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.GrillaChequeCobrar)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -381,9 +392,10 @@
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.TextBox txtImporteCheque;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.TextBox txtCodCheque;
+        private System.Windows.Forms.TextBox txtCodChequeCobrar;
         private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button btnAgregarCliente;
+        private System.Windows.Forms.Button btnQuitarChequeCobrar;
+        private System.Windows.Forms.Button btnAgregarChequeCobrar;
+        private System.Windows.Forms.DataGridView GrillaChequeCobrar;
     }
 }

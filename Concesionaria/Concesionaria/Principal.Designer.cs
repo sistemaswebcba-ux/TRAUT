@@ -97,6 +97,7 @@
             this.efectivosAPagarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.gastosGeneralesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.interesesPagadosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem13 = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             this.menuPrendas = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem5 = new System.Windows.Forms.ToolStripMenuItem();
@@ -154,7 +155,6 @@
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
-            this.toolStripMenuItem13 = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip.SuspendLayout();
             this.toolStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
@@ -641,15 +641,15 @@
             // aPagarToolStripMenuItem
             // 
             this.aPagarToolStripMenuItem.Name = "aPagarToolStripMenuItem";
-            this.aPagarToolStripMenuItem.Size = new System.Drawing.Size(195, 22);
-            this.aPagarToolStripMenuItem.Text = "A Pagar";
+            this.aPagarToolStripMenuItem.Size = new System.Drawing.Size(138, 22);
+            this.aPagarToolStripMenuItem.Text = "Emitidos";
             this.aPagarToolStripMenuItem.Click += new System.EventHandler(this.aPagarToolStripMenuItem_Click);
             // 
             // chequeesGeneralToolStripMenuItem
             // 
             this.chequeesGeneralToolStripMenuItem.Name = "chequeesGeneralToolStripMenuItem";
-            this.chequeesGeneralToolStripMenuItem.Size = new System.Drawing.Size(195, 22);
-            this.chequeesGeneralToolStripMenuItem.Text = "Chequees General";
+            this.chequeesGeneralToolStripMenuItem.Size = new System.Drawing.Size(138, 22);
+            this.chequeesGeneralToolStripMenuItem.Text = "Recibidos";
             this.chequeesGeneralToolStripMenuItem.Click += new System.EventHandler(this.chequeesGeneralToolStripMenuItem_Click);
             // 
             // cobranzasGeneralesToolStripMenuItem
@@ -721,6 +721,13 @@
             this.interesesPagadosToolStripMenuItem.Size = new System.Drawing.Size(224, 22);
             this.interesesPagadosToolStripMenuItem.Text = "Intereses Pagados";
             this.interesesPagadosToolStripMenuItem.Click += new System.EventHandler(this.interesesPagadosToolStripMenuItem_Click);
+            // 
+            // toolStripMenuItem13
+            // 
+            this.toolStripMenuItem13.Name = "toolStripMenuItem13";
+            this.toolStripMenuItem13.Size = new System.Drawing.Size(224, 22);
+            this.toolStripMenuItem13.Text = "Orden de Pago";
+            this.toolStripMenuItem13.Click += new System.EventHandler(this.toolStripMenuItem13_Click);
             // 
             // toolStripMenuItem4
             // 
@@ -1226,13 +1233,6 @@
             this.toolStripStatusLabel.Name = "toolStripStatusLabel";
             this.toolStripStatusLabel.Size = new System.Drawing.Size(39, 17);
             this.toolStripStatusLabel.Text = "Status";
-            // 
-            // toolStripMenuItem13
-            // 
-            this.toolStripMenuItem13.Name = "toolStripMenuItem13";
-            this.toolStripMenuItem13.Size = new System.Drawing.Size(224, 22);
-            this.toolStripMenuItem13.Text = "Orden de Pago";
-            this.toolStripMenuItem13.Click += new System.EventHandler(this.toolStripMenuItem13_Click);
             // 
             // Principal
             // 

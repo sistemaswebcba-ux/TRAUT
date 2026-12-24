@@ -9,10 +9,10 @@ namespace Concesionaria.Clases
 {
     public  class cPagoProveedor
     {
-        public Int32 Insertar(SqlConnection con, SqlTransaction Transaccion,DateTime Fecha,Double Efectivo, string Concepto,Double ImporteCheque,Int32? CodCheque, Int32 CodCuentaProveedor)
+        public Int32 Insertar(SqlConnection con, SqlTransaction Transaccion,DateTime Fecha,Double Efectivo, string Concepto,Double ImporteCheque,Int32? CodCheque, Int32 CodCuentaProveedor,Double  Contado, Double Transferencia, Double Electronico)
         {
             string sql = "insert into PagoProveedor(";
-            sql = sql + "Fecha,Efectivo,Concepto,ImporteCheque,CodCheque,CodCuentaProveedor)";
+            sql = sql + "Fecha,Efectivo,Concepto,ImporteCheque,CodCheque,CodCuentaProveedor,Contado,Transferencia,Electronico )";
             sql = sql + " values(" + "'" + Fecha.ToShortDateString() + "'";
             sql = sql + "," + Efectivo.ToString().Replace(",", ".");
             sql = sql + "," + "'" + Concepto + "'";
@@ -22,6 +22,9 @@ namespace Concesionaria.Clases
             else
                 sql = sql + ",null";
             sql = sql + "," + CodCuentaProveedor.ToString();
+            sql = sql + "," + Contado.ToString().Replace(",", ".");
+            sql = sql + "," + Transferencia.ToString().Replace(",", ".");
+            sql = sql + "," + Electronico.ToString().Replace(",", ".");
             sql = sql + ")";
             return cDb.EjecutarEscalarTransaccion (con, Transaccion, sql);
         }

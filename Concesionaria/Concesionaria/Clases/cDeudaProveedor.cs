@@ -206,8 +206,9 @@ namespace Concesionaria.Clases
             }
             sql = sql + " group by p.CodProveedor ,p.Nombre ";
             sql = sql + " having sum (d.saldo)  >0 ";
-            sql = sql + " order by p.Nombre";
-            return cDb.ExecuteDataTable(sql);
+            sql = sql + " order by vto ";
+           // sql = sql + " order by p.Nombre ";
+           return cDb.ExecuteDataTable(sql);
         }
 
         public DataTable GetDeudaxCodProveedor(Int32 CodProveedor, Int32? CodCuenta)

@@ -163,7 +163,7 @@ namespace Concesionaria
         private void Principal_Load(object sender, EventArgs e)
         {
             //busca vendimiento de los clientes
-            VerificarVencimientos();
+         //   VerificarVencimientos();
             //verifico deudad de proveedores
             BuscarDeudasVencidas();
             //CodUsuarioLogueado = "1";

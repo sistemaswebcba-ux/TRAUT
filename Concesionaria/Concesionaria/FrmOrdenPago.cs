@@ -13,8 +13,10 @@ namespace Concesionaria
 {
     public partial class FrmOrdenPago : FrmBase 
     {
+        DataTable tbChequeCobrar;
         public FrmOrdenPago()
         {
+            Inicializar();
             InitializeComponent();
         }
 
@@ -32,6 +34,13 @@ namespace Concesionaria
             }
            
            
+        }
+
+        private void Inicializar()
+        {
+            cFunciones fun = new Clases.cFunciones();
+            string Col = "CodCheque;NumeroCheque;Importe";
+            tbChequeCobrar = fun.CrearTabla(Col);
         }
 
         private void BuscarOrden (Int32 CodOrden)
@@ -104,7 +113,7 @@ namespace Concesionaria
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
             Double Efectivo = 0, Tranferencia = 0;
-            Double Total = 0, TotalEntrega = 0;
+            Double Total = 0, TotalEntrega = 0, Electronico = 0;
             Double Saldo = 0;
             Double SaldoDeuda = 0;
             string Concepto = "";
@@ -122,13 +131,18 @@ namespace Concesionaria
             {
                 Tranferencia = fun.ToDouble(txtTranferencia.Text);
             }
+             
+            if (txtElectronico.Text != "")
+            {
+                Electronico = fun.ToDouble(txtElectronico.Text);
+            }
 
             if (txtTotal.Text !="")
             {
                 Total = fun.ToDouble(txtTotal.Text);
             }
             Concepto = "Pago Proveedor " + txtProveedor.Text;
-            TotalEntrega = Efectivo + Tranferencia;
+            TotalEntrega = Efectivo + Tranferencia + Electronico;
             Saldo = Total - TotalEntrega;
             if (Saldo ==0)
             {
@@ -151,8 +165,8 @@ namespace Concesionaria
                     //inserto el pago 
                     //averiguar si el pago es solo x una cuenta
                     //de proveedor, ya que si pago dos cuentas distantas
-                    ImporteTotalPagado = Efectivo + Tranferencia;
-                    CodPago = pago.Insertar(con, Transaccion, dpFecha.Value, ImporteTotalPagado, Concepto, 0, null, CodCuentaProveedor);
+                    ImporteTotalPagado = Efectivo + Tranferencia + Electronico;
+                    CodPago = pago.Insertar(con, Transaccion, dpFecha.Value, ImporteTotalPagado, Concepto, 0, null, CodCuentaProveedor, Efectivo  , Tranferencia, Electronico  );
                     double SaldoAnterior = Cuenta.GetSaldo(CodCuentaProveedor);
                     Double SaldoCuentaProv = movProv.GetSaldo(CodCuentaProveedor);
                     SaldoCuentaProv = SaldoCuentaProv - ImporteTotalPagado;
@@ -160,8 +174,8 @@ namespace Concesionaria
                     Cuenta.ActuaizarSaldoTran(con, Transaccion, CodCuentaProveedor, SaldoCuentaProv);
                   
                     //Cuenta.ActuaizarSaldoRestandoTran(con, Transaccion, CodCuentaProveedor, -1 * ImporteTotalPagado);
-                   
-                    CodPago = pago.Insertar(con, Transaccion, dpFecha.Value, Efectivo, Concepto, 0, null, CodCuentaProveedor);
+                   //esto eta de mas
+                 //   CodPago = pago.Insertar(con, Transaccion, dpFecha.Value, Efectivo, Concepto, 0, null, CodCuentaProveedor, Efectivo, Tranferencia, Electronico);
                     //grabo la orden
                     CodOrden = Orden.Insertar(con, Transaccion, dpFecha.Value, Efectivo, Tranferencia, Total, CodCuentaProveedor);
                     //grabo el detalle 
@@ -173,6 +187,9 @@ namespace Concesionaria
                         SaldoDeuda = fun.ToDouble(Grilla.Rows[i].Cells[4].Value.ToString());
                         Deuda.ActualizarSaldo(con, Transaccion, CodDeuda, SaldoDeuda, CodPago);
                     }
+
+                    // crear la tabla para grabar el detalle de los cheques a cobrar
+                    // en orden de pago
                     Transaccion.Commit();
                     con.Close();
                     MessageBox.Show("Datos grabados corectamente");
@@ -220,6 +237,89 @@ namespace Concesionaria
             }
             return CodCuentaProveedor;
 
+        }
+
+        private void txtElectronico_Leave(object sender, EventArgs e)
+        {   
+            cFunciones fun = new Clases.cFunciones();
+            if (txtElectronico.Text != "")
+                txtElectronico.Text = fun.SepararDecimales(txtElectronico.Text);
+        }
+
+        private void btnBuscarChequeCobrar_Click(object sender, EventArgs e)
+        {
+            FrmBuscarCheque frm = new FrmBuscarCheque();
+            frm.FormClosing += new FormClosingEventHandler(form_FormClosing);
+            frm.Show();
+        }
+
+        private void form_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            cFunciones fun = new Clases.cFunciones();
+            if (Principal.CodCheque != null)
+            {
+                Int32 CodCheque = Convert.ToInt32(Principal.CodCheque);
+                cChequeCobrar cheque = new cChequeCobrar();
+                DataTable trdo = cheque.GetChequexCodigo(CodCheque);
+                if (trdo.Rows.Count > 0)
+                {
+                    txtCodChequeCobrar.Text = CodCheque.ToString();
+                    Double Importe = Convert.ToDouble(trdo.Rows[0]["Importe"].ToString());
+                    txtImporteCheque.Text = Importe.ToString();
+                    txtImporteCheque.Text = fun.FormatoEnteroMiles(txtImporteCheque.Text);
+                }
+            }
+        }
+
+        private void btnAgregarCliente_Click(object sender, EventArgs e)
+        {
+            if (txtCodChequeCobrar.Text == "")
+            {
+                MessageBox.Show("Debe seleccionar un cheque ");
+                return;
+            }
+            cFunciones fun = new cFunciones();
+            Int32 CodCheque = Convert.ToInt32(txtCodChequeCobrar.Text);
+            if (fun.Buscar (tbChequeCobrar ,"CodCheque", CodCheque.ToString ())==true)
+            {
+                MessageBox.Show("ya se ha ingresado el cheque ");
+                return;
+            }
+
+            string Val = "";
+           
+            string NumeroCheque = "";
+            Double Importe = 0;
+            cChequeCobrar cheque = new cChequeCobrar();
+            DataTable trdo = cheque.GetChequexCodigo(CodCheque);
+            if (trdo.Rows.Count > 0)
+            {
+                NumeroCheque = trdo.Rows[0]["NumeroCheque"].ToString();
+                if (trdo.Rows[0]["Importe"].ToString() != "")
+                {
+                    Importe = Convert.ToDouble(trdo.Rows[0]["Importe"].ToString());
+                }
+
+                Val = CodCheque.ToString() + ";" + NumeroCheque + ";" + Importe.ToString();
+                tbChequeCobrar = fun.AgregarFilas(tbChequeCobrar, Val);
+                GrillaChequeCobrar.DataSource = tbChequeCobrar;
+                txtCodChequeCobrar.Text = "";
+                txtImporteCheque.Text = "";
+            }
+        }
+
+        private void btnQuitarChequeCobrar_Click(object sender, EventArgs e)
+        {
+            if (GrillaChequeCobrar.Rows.Count ==0 )
+            {
+                MessageBox.Show("Debe seleccionar un registro ");
+                return; 
+            }
+
+            Int32 CodCheque = Convert.ToInt32(GrillaChequeCobrar.CurrentRow.Cells[0].Value);
+            cFunciones fun = new cFunciones();
+            tbChequeCobrar= fun.EliminarFila(tbChequeCobrar, "CodCheque", CodCheque.ToString());
+            GrillaChequeCobrar.DataSource = tbChequeCobrar;
         }
     }
 }
