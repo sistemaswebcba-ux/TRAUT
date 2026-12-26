@@ -14,6 +14,7 @@ namespace Concesionaria
     public partial class FrmOrdenPago : FrmBase 
     {
         DataTable tbChequeCobrar;
+        DataTable tbChequePagar;
         public FrmOrdenPago()
         {
             Inicializar();
@@ -41,6 +42,7 @@ namespace Concesionaria
             cFunciones fun = new Clases.cFunciones();
             string Col = "CodCheque;NumeroCheque;Importe";
             tbChequeCobrar = fun.CrearTabla(Col);
+            tbChequePagar = fun.CrearTabla(Col);
         }
 
         private void BuscarOrden (Int32 CodOrden)
@@ -116,6 +118,7 @@ namespace Concesionaria
             Double Total = 0, TotalEntrega = 0, Electronico = 0;
             Double Saldo = 0;
             Double SaldoDeuda = 0;
+            Double TotalCheoque = 0;
             string Concepto = "";
             cFunciones fun = new cFunciones();
             cPagoProveedor pago = new Clases.cPagoProveedor();
@@ -141,8 +144,14 @@ namespace Concesionaria
             {
                 Total = fun.ToDouble(txtTotal.Text);
             }
+
+            if (txtTotalCheque.Text !="")
+            {
+                TotalCheoque = fun.ToDouble(txtTotalCheque.Text);
+            }
+
             Concepto = "Pago Proveedor " + txtProveedor.Text;
-            TotalEntrega = Efectivo + Tranferencia + Electronico;
+            TotalEntrega = Efectivo + Tranferencia + Electronico + TotalCheoque;
             Saldo = Total - TotalEntrega;
             if (Saldo ==0)
             {
@@ -186,6 +195,36 @@ namespace Concesionaria
                         Orden.InsertarDetalle(con, Transaccion, CodOrden, CodDeuda,Importe);
                         SaldoDeuda = fun.ToDouble(Grilla.Rows[i].Cells[4].Value.ToString());
                         Deuda.ActualizarSaldo(con, Transaccion, CodDeuda, SaldoDeuda, CodPago);
+                    }
+
+                    //grabo los cheques a cobrrar
+                    if (tbChequeCobrar.Rows.Count >0)
+                    {
+                        if (tbChequeCobrar.Rows[0]["CodCheque"].ToString ()!="")
+                        {
+                            int CodChequeCobrar = 0;
+                            cChequeCobrar cheque = new cChequeCobrar();
+                            for (int i = 0; i < tbChequeCobrar.Rows.Count ; i++)
+                            {
+                                CodChequeCobrar = Convert.ToInt32(tbChequeCobrar.Rows[i]["CodCheque"].ToString());
+                                Orden.InsertarOrdenChequeCobrar(con, Transaccion, CodOrden, CodChequeCobrar);
+                                cheque.ActualizarFechaCobro(con, Transaccion, CodChequeCobrar, DateTime.Now);
+                            }
+                        }
+                    }
+                     //crear la tabla para grabar los cheques a pagar
+                    if (tbChequePagar.Rows.Count > 0)
+                    {
+                        if (tbChequePagar.Rows[0]["CodCheque"].ToString() != "")
+                        {
+                            int CodChequePagar = 0;
+                            cChequeCobrar cheque = new cChequeCobrar();
+                            for (int i = 0; i < tbChequePagar.Rows.Count; i++)
+                            {
+                                CodChequePagar = Convert.ToInt32(tbChequePagar.Rows[i]["CodCheque"].ToString());
+                               
+                            }
+                        }
                     }
 
                     // crear la tabla para grabar el detalle de los cheques a cobrar
@@ -248,6 +287,7 @@ namespace Concesionaria
 
         private void btnBuscarChequeCobrar_Click(object sender, EventArgs e)
         {
+            Principal.CodCheque = null;
             FrmBuscarCheque frm = new FrmBuscarCheque();
             frm.FormClosing += new FormClosingEventHandler(form_FormClosing);
             frm.Show();
@@ -300,11 +340,13 @@ namespace Concesionaria
                     Importe = Convert.ToDouble(trdo.Rows[0]["Importe"].ToString());
                 }
 
-                Val = CodCheque.ToString() + ";" + NumeroCheque + ";" + Importe.ToString();
+                Val = CodCheque.ToString() + ";" + NumeroCheque + ";" + fun.SepararDecimales (Importe.ToString());
                 tbChequeCobrar = fun.AgregarFilas(tbChequeCobrar, Val);
                 GrillaChequeCobrar.DataSource = tbChequeCobrar;
                 txtCodChequeCobrar.Text = "";
                 txtImporteCheque.Text = "";
+                CalcularTotalCheque();
+                fun.AnchoColumnas(GrillaChequeCobrar, "0;50;50");
             }
         }
 
@@ -320,6 +362,101 @@ namespace Concesionaria
             cFunciones fun = new cFunciones();
             tbChequeCobrar= fun.EliminarFila(tbChequeCobrar, "CodCheque", CodCheque.ToString());
             GrillaChequeCobrar.DataSource = tbChequeCobrar;
+            CalcularTotalCheque();
+        }
+
+        private void CalcularTotalCheque()
+        {
+            cFunciones fun = new Clases.cFunciones();
+            Double Total = fun.TotalizarColumna(tbChequeCobrar, "Importe");
+            txtTotalCheque.Text = fun.SepararDecimales (Total.ToString());
+        }
+
+        private void CalcularTotalChequeEmitido()
+        {    
+            cFunciones fun = new Clases.cFunciones();
+            Double Total = fun.TotalizarColumna(tbChequePagar, "Importe");
+            txtTotalChequeEmitido.Text = fun.SepararDecimales(Total.ToString());
+        }
+
+        private void btnBuscarChequeEmitido_Click(object sender, EventArgs e)
+        {
+            Principal.CodChequePagar = null;
+            FrmBuscarChequeEmitido frm = new FrmBuscarChequeEmitido();
+            frm.FormClosing += new FormClosingEventHandler(ContinuarChequeEmitido);
+            frm.Show();
+        }
+
+        private void ContinuarChequeEmitido(object sender, FormClosingEventArgs e)
+        {
+            cFunciones fun = new cFunciones();
+            if (Principal.CodChequePagar !=null )
+            {
+                Int32 CodCheque = Convert.ToInt32 (Principal.CodChequePagar);
+                cChequesaPagar cheque = new cChequesaPagar();
+                DataTable trdo = cheque.GetChequesPagarxCodigo(CodCheque);
+                if (trdo.Rows.Count >0)
+                {
+                    Double Importe = Convert.ToDouble(trdo.Rows[0]["Importe"].ToString());
+                    txtImporteChequeEmitido.Text = fun.SepararDecimales(Importe.ToString());
+                    txtCodChequeEmitido.Text = Principal.CodChequePagar.ToString ();               
+                }
+            }
+        }
+
+        private void btnAgregarChequeEmitido_Click(object sender, EventArgs e)
+        {   
+            if (txtCodChequeEmitido.Text == "")
+            {
+                MessageBox.Show("Debe seleccionar un cheque ");
+                return;
+            }  
+            cFunciones fun = new cFunciones();
+            Int32 CodCheque = Convert.ToInt32(txtCodChequeEmitido.Text);
+            if (fun.Buscar(tbChequePagar, "CodCheque", CodCheque.ToString()) == true)
+            {
+                MessageBox.Show("ya se ha ingresado el cheque ");
+                return;
+            }
+
+            string Val = "";
+             
+            string NumeroCheque = "";
+            Double Importe = 0;
+            cChequesaPagar cheque = new cChequesaPagar();
+            DataTable trdo = cheque.GetChequesPagarxCodigo(CodCheque);
+            if (trdo.Rows.Count > 0)
+            {
+                NumeroCheque = trdo.Rows[0]["NroCheque"].ToString();
+                if (trdo.Rows[0]["Importe"].ToString() != "")
+                {
+                    Importe = Convert.ToDouble(trdo.Rows[0]["Importe"].ToString());
+                }
+                 
+                Val = CodCheque.ToString() + ";" + NumeroCheque + ";" + fun.SepararDecimales(Importe.ToString());
+                tbChequePagar = fun.AgregarFilas(tbChequePagar, Val);
+                GrillaChequePagar.DataSource = tbChequePagar;
+                txtCodChequeEmitido.Text = "";
+                txtImporteChequeEmitido.Text = "";
+                CalcularTotalCheque();
+                fun.AnchoColumnas(GrillaChequePagar, "0;50;50");
+                CalcularTotalChequeEmitido();
+            }
+        }
+
+        private void btnQuitarChequeEmitido_Click(object sender, EventArgs e)
+        {   
+            if (GrillaChequePagar.Rows.Count == 0)
+            {
+                MessageBox.Show("Debe seleccionar un registro ");
+                return;
+            }
+              
+            Int32 CodCheque = Convert.ToInt32(GrillaChequePagar.CurrentRow.Cells[0].Value);
+            cFunciones fun = new cFunciones();
+            tbChequePagar = fun.EliminarFila(tbChequePagar, "CodCheque", CodCheque.ToString());
+            GrillaChequePagar.DataSource = tbChequePagar;
+            CalcularTotalChequeEmitido();
         }
     }
 }

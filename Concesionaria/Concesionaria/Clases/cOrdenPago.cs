@@ -69,5 +69,15 @@ namespace Concesionaria.Clases
             sql = sql + " and d.CodOrden = " + CodOrden.ToString();
             return cDb.ExecuteDataTable(sql);
         }
+
+        public void InsertarOrdenChequeCobrar(SqlConnection con, SqlTransaction Transaccion,Int32  CodOrden, Int32 CodChequeCobrar)
+        {            
+            string sql = "insert into OrdenPagoxChequeCobrar(";
+            sql = sql + " CodOrden,CodChequeCobrar)";
+            sql = sql + " values (" + CodOrden.ToString();
+            sql = sql + "," + CodChequeCobrar.ToString();
+            sql = sql + ")";
+            cDb.EjecutarNonQueryTransaccion(con, Transaccion, sql);
+        }
     }
 }

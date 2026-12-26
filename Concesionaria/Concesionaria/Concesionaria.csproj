@@ -439,6 +439,12 @@
     <Compile Include="FrmBuscarCheque.Designer.cs">
       <DependentUpon>FrmBuscarCheque.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmBuscarChequeEmitido.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBuscarChequeEmitido.Designer.cs">
+      <DependentUpon>FrmBuscarChequeEmitido.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmBuscarDistancias.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1496,6 +1502,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmBuscarCheque.resx">
       <DependentUpon>FrmBuscarCheque.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBuscarChequeEmitido.resx">
+      <DependentUpon>FrmBuscarChequeEmitido.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmBuscarDistancias.resx">
       <DependentUpon>FrmBuscarDistancias.cs</DependentUpon>

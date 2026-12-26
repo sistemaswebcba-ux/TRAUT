@@ -49,6 +49,7 @@ namespace Concesionaria
         public static string ConceptoCaja;
         public static string ListadoDeuda = "";
         public static Int32? CodOrden;
+        public static Int32? CodChequePagar;
         public Principal()
         {
             InitializeComponent();

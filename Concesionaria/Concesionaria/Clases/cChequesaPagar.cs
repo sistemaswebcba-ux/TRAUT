@@ -156,5 +156,13 @@ namespace Concesionaria.Clases
             sql = sql + " where CodCheque=" + CodCheque.ToString();
             cDb.ExecutarNonQuery(sql);
         }
+
+        public DataTable GetCheques()
+        {
+            string sql = "select c.CodCheque ,c.NroCheque ,c.Fecha, c.Importe ";
+            sql = sql + " from ChequesPagar c ";
+            sql = sql + " where c.FechaPago is null  ";
+            return cDb.ExecuteDataTable(sql);
+        }
     }
 }
