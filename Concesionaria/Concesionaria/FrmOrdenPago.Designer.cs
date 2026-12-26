@@ -69,6 +69,8 @@
             this.txtTotal = new System.Windows.Forms.TextBox();
             this.Grilla = new System.Windows.Forms.DataGridView();
             this.label2 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.txtTotalaPagar = new System.Windows.Forms.TextBox();
             this.groupBox1.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
@@ -81,6 +83,8 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.label11);
+            this.groupBox1.Controls.Add(this.txtTotalaPagar);
             this.groupBox1.Controls.Add(this.btnRegistrar);
             this.groupBox1.Controls.Add(this.tabControl1);
             this.groupBox1.Controls.Add(this.txtProveedor);
@@ -453,17 +457,18 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(619, 249);
+            this.label4.Location = new System.Drawing.Point(573, 249);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(40, 17);
+            this.label4.Size = new System.Drawing.Size(86, 17);
             this.label4.TabIndex = 47;
-            this.label4.Text = "Total";
+            this.label4.Text = "Total Deuda";
             // 
             // txtTotal
             // 
             this.txtTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTotal.Location = new System.Drawing.Point(665, 249);
             this.txtTotal.Name = "txtTotal";
+            this.txtTotal.ReadOnly = true;
             this.txtTotal.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.txtTotal.Size = new System.Drawing.Size(100, 23);
             this.txtTotal.TabIndex = 48;
@@ -486,6 +491,26 @@
             this.label2.Size = new System.Drawing.Size(51, 17);
             this.label2.TabIndex = 40;
             this.label2.Text = "Fecha ";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.Location = new System.Drawing.Point(373, 249);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(94, 17);
+            this.label11.TabIndex = 77;
+            this.label11.Text = "Total a Pagar";
+            // 
+            // txtTotalaPagar
+            // 
+            this.txtTotalaPagar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTotalaPagar.Location = new System.Drawing.Point(473, 249);
+            this.txtTotalaPagar.Name = "txtTotalaPagar";
+            this.txtTotalaPagar.ReadOnly = true;
+            this.txtTotalaPagar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.txtTotalaPagar.Size = new System.Drawing.Size(100, 23);
+            this.txtTotalaPagar.TabIndex = 78;
             // 
             // FrmOrdenPago
             // 
@@ -554,5 +579,7 @@
         private System.Windows.Forms.TextBox txtImporteChequeEmitido;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.TextBox txtCodChequeEmitido;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.TextBox txtTotalaPagar;
     }
 }

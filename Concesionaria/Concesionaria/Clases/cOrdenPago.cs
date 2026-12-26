@@ -9,16 +9,18 @@ namespace Concesionaria.Clases
 {
     public class cOrdenPago
     {
-        public Int32 Insertar(SqlConnection con, SqlTransaction Transaccion, DateTime Fecha,Double Efectivo,Double Tranferencia, Double Total, Int32 CodCuentaProveedor)
+        public Int32 Insertar(SqlConnection con, SqlTransaction Transaccion, DateTime Fecha,Double Efectivo,Double Tranferencia, Double Total, Int32 CodCuentaProveedor, Double ImporteChequeCobrar, Double ImporteChequePagar)
         {
             Int32 CodOrden = 0;
             string sql = "insert into OrdenPago(";
-            sql = sql + " Fecha,Efectivo,Tranferencia,Total,CodCuentaProveedor)";
+            sql = sql + " Fecha,Efectivo,Tranferencia,Total,CodCuentaProveedor,ImporteChequeCobrar, ImporteChequePagar)";
             sql = sql + " values (" + "'" + Fecha.ToShortDateString() + "'";
             sql = sql + "," + Efectivo.ToString().Replace(",", ".");
             sql = sql + "," + Tranferencia.ToString().Replace(",", ".");
             sql = sql + "," + Total.ToString().Replace(",", ".");
             sql = sql + "," + CodCuentaProveedor.ToString();
+            sql = sql + "," + ImporteChequeCobrar.ToString().Replace(",", ".");
+            sql = sql + "," + ImporteChequePagar.ToString().Replace(",", ".");
             sql = sql + ")";
             CodOrden = cDb.EjecutarEscalarTransaccion(con, Transaccion, sql);
             return CodOrden;
@@ -78,6 +80,34 @@ namespace Concesionaria.Clases
             sql = sql + "," + CodChequeCobrar.ToString();
             sql = sql + ")";
             cDb.EjecutarNonQueryTransaccion(con, Transaccion, sql);
+        }
+
+        public DataTable GetChequeCobrarxOrdenPago(Int32 CodOrden)
+        {
+            string sql = " select c.CodCheque ,c.NumeroCheque ,c.Importe ";
+            sql = sql + " from OrdenPagoxChequeCobrar o, chequecobrar c ";
+            sql = sql + " where  o.CodChequeCobrar = c.CodCheque  ";
+            sql = sql + " and o.CodOrden =" + CodOrden.ToString();
+            return cDb.ExecuteDataTable(sql);
+        }
+
+        public void InsertarOrdenChequePagar(SqlConnection con, SqlTransaction Transaccion, Int32 CodOrden, Int32 CodChequePagar)
+        {
+            string sql = "insert into OrdenPagoxChequePagar(";
+            sql = sql + " CodOrden,CodChequePagar)";
+            sql = sql + " values (" + CodOrden.ToString();
+            sql = sql + "," + CodChequePagar.ToString();
+            sql = sql + ")";
+            cDb.EjecutarNonQueryTransaccion(con, Transaccion, sql);
+        }
+
+        public DataTable GetChequePagarxOrdenPago(Int32 CodOrden)
+        {
+            string sql = " select c.CodCheque ,c.NroCheque  ,c.Importe  ";
+            sql = sql + " from OrdenPagoxChequePagar o, ChequesPagar c ";
+            sql = sql + " where  o.codchequepagar = c.CodCheque  ";
+            sql = sql + " and o.CodOrden =" + CodOrden.ToString();
+            return cDb.ExecuteDataTable(sql);
         }
     }
 }

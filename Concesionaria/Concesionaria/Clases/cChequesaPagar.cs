@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Data;
+using System.Data.SqlClient;
 namespace Concesionaria.Clases
 {
     public  class cChequesaPagar
@@ -163,6 +164,14 @@ namespace Concesionaria.Clases
             sql = sql + " from ChequesPagar c ";
             sql = sql + " where c.FechaPago is null  ";
             return cDb.ExecuteDataTable(sql);
+        }
+
+        public void ActualizarPagoTran(SqlConnection con, SqlTransaction Transaccion, Int32 CodCheque, DateTime Fecha)
+        {
+            string sql = "Update ChequesPagar ";
+            sql = sql + " set FechaPago=" + "'" + Fecha.ToShortDateString() + "'";
+            sql = sql + " where CodCheque =" + CodCheque.ToString();
+            cDb.EjecutarNonQueryTransaccion(con, Transaccion, sql);
         }
     }
 }
