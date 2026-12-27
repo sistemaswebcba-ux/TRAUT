@@ -63,7 +63,7 @@
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(12, 12);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(818, 502);
+            this.groupBox1.Size = new System.Drawing.Size(922, 502);
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Listado de Recibos";
@@ -154,7 +154,7 @@
             this.Grilla.Name = "Grilla";
             this.Grilla.ReadOnly = true;
             this.Grilla.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.Grilla.Size = new System.Drawing.Size(793, 426);
+            this.Grilla.Size = new System.Drawing.Size(910, 426);
             this.Grilla.TabIndex = 45;
             // 
             // label1
@@ -179,7 +179,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(832, 526);
+            this.ClientSize = new System.Drawing.Size(946, 527);
             this.Controls.Add(this.groupBox1);
             this.Name = "FrmListadoOrdenPago";
             this.Text = "Listado de Ordenes de Pago";

@@ -9,11 +9,11 @@ namespace Concesionaria.Clases
 {
     public class cOrdenPago
     {
-        public Int32 Insertar(SqlConnection con, SqlTransaction Transaccion, DateTime Fecha,Double Efectivo,Double Tranferencia, Double Total, Int32 CodCuentaProveedor, Double ImporteChequeCobrar, Double ImporteChequePagar)
+        public Int32 Insertar(SqlConnection con, SqlTransaction Transaccion, DateTime Fecha,Double Efectivo,Double Tranferencia, Double Total, Int32 CodCuentaProveedor, Double ImporteChequeCobrar, Double ImporteChequePagar, Double Electronico)
         {
             Int32 CodOrden = 0;
             string sql = "insert into OrdenPago(";
-            sql = sql + " Fecha,Efectivo,Tranferencia,Total,CodCuentaProveedor,ImporteChequeCobrar, ImporteChequePagar)";
+            sql = sql + " Fecha,Efectivo,Tranferencia,Total,CodCuentaProveedor,ImporteChequeCobrar, ImporteChequePagar,Electronico)";
             sql = sql + " values (" + "'" + Fecha.ToShortDateString() + "'";
             sql = sql + "," + Efectivo.ToString().Replace(",", ".");
             sql = sql + "," + Tranferencia.ToString().Replace(",", ".");
@@ -21,6 +21,7 @@ namespace Concesionaria.Clases
             sql = sql + "," + CodCuentaProveedor.ToString();
             sql = sql + "," + ImporteChequeCobrar.ToString().Replace(",", ".");
             sql = sql + "," + ImporteChequePagar.ToString().Replace(",", ".");
+            sql = sql + "," + Electronico.ToString().Replace(",", ".");
             sql = sql + ")";
             CodOrden = cDb.EjecutarEscalarTransaccion(con, Transaccion, sql);
             return CodOrden;
@@ -41,7 +42,7 @@ namespace Concesionaria.Clases
         public DataTable GetOrdenesxFecha (DateTime FechaDesde,DateTime FechaHasta)
         {
             string sql = "";
-            sql = "select o.CodOrden ,c.Nombre as Cuenta ,p.Nombre as Proveedor, o.Fecha ,o.Efectivo,o.Tranferencia ,o.Total ";
+            sql = "select o.CodOrden ,c.Nombre as Cuenta ,p.Nombre as Proveedor, o.Fecha ,o.Efectivo,o.Tranferencia ,o.ImporteChequeCobrar , o.ImporteChequePagar , o.Total ";
             sql = sql + " from OrdenPago o , CuentaProveedor c , Proveedor p ";
             sql = sql + " where o.CodCuentaProveedor = c.CodCuenta ";
             sql = sql + " and c.CodProveedor = p.CodProveedor ";
@@ -54,7 +55,7 @@ namespace Concesionaria.Clases
         public DataTable GetOrdenxCodigo (Int32 CodOrden)
         {
             string sql = "";
-            sql = "select o.Fecha ,o.Efectivo ,o.Tranferencia, o.total ";
+            sql = "select o.Fecha ,o.Efectivo ,o.Tranferencia, o.total,o.Electronico ";
             sql = sql + " from OrdenPago o , DetalleOrdenPago d ";
             sql = sql + " where o.CodOrden = d.CodOrden ";
             sql = sql + " and o.CodOrden = " + CodOrden.ToString();

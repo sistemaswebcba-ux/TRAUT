@@ -52,11 +52,13 @@ namespace Concesionaria
             DataTable trdo = Orden.GetOrdenxCodigo(CodOrden);
             Double Efectivo = 0;
             Double Tranferencia = 0;
-            Double Total = 0;
+            Double Electronico = 0;
+            Double Total = 0;  
             if (trdo.Rows.Count >0)
             {
                 Efectivo = Convert.ToDouble(trdo.Rows[0]["Efectivo"]);
                 Tranferencia = Convert.ToDouble(trdo.Rows[0]["Tranferencia"]);
+                Electronico = Convert.ToDouble(trdo.Rows[0]["Electronico"]);
                 Total = Convert.ToDouble(trdo.Rows[0]["Total"]);
                 if (Efectivo > 0)
                     txtEfectivo.Text = fun.SepararDecimales(Efectivo.ToString ());
@@ -64,6 +66,8 @@ namespace Concesionaria
                     txtTranferencia.Text = fun.SepararDecimales(Tranferencia.ToString());
                 if (Total >0)
                     txtTotal.Text = fun.SepararDecimales(Total.ToString());
+                if (Electronico > 0)
+                    txtElectronico.Text = fun.SepararDecimales(Electronico.ToString());
             } 
             string Col = "40;40;20";
             DataTable tbDetalle = Orden.GetDetalleOrdenxCodigo(CodOrden);
@@ -223,7 +227,7 @@ namespace Concesionaria
                    //esto eta de mas
                  //   CodPago = pago.Insertar(con, Transaccion, dpFecha.Value, Efectivo, Concepto, 0, null, CodCuentaProveedor, Efectivo, Tranferencia, Electronico);
                     //grabo la orden
-                    CodOrden = Orden.Insertar(con, Transaccion, dpFecha.Value, Efectivo, Tranferencia, Total, CodCuentaProveedor,TotalCheoque ,TotalChequePagar );
+                    CodOrden = Orden.Insertar(con, Transaccion, dpFecha.Value, Efectivo, Tranferencia, Total, CodCuentaProveedor,TotalCheoque ,TotalChequePagar,Electronico );
                     //grabo el detalle 
                     for (int i = 0; i < Grilla.Rows.Count -1; i++)
                     {

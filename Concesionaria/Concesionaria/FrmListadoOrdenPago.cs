@@ -29,10 +29,14 @@ namespace Concesionaria
             DataTable trdo = Orden.GetOrdenesxFecha(dpFechaDesde.Value, dpFechaHasta.Value);
             trdo = fun.TablaaMiles(trdo, "Efectivo");
             trdo = fun.TablaaMiles(trdo, "Tranferencia");
+            trdo = fun.TablaaMiles(trdo, "ImporteChequeCobrar");
+            trdo = fun.TablaaMiles(trdo, "ImporteChequePagar");
             trdo = fun.TablaaMiles(trdo, "Total");
             Grilla.DataSource = trdo;
-            string Col = "0;23;23;12;12;15;15";
+            string Col = "0;14;14;12;12;12;12;12;12";
             fun.AnchoColumnas(Grilla, Col);
+            Grilla.Columns[6].HeaderText = "Cheque R. ";
+            Grilla.Columns[7].HeaderText = "Cheque E.";
         }
 
         private void FrmListadoOrdenPago_Load(object sender, EventArgs e)
