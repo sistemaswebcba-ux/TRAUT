@@ -93,6 +93,7 @@ namespace Concesionaria
 
         private void button1_Click(object sender, EventArgs e)
         {
+            Principal.CodChequePagar = null;
             FrmRegistrarChequePagar frm = new FrmRegistrarChequePagar();
             frm.Show();
         }

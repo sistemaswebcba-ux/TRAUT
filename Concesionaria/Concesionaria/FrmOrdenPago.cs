@@ -155,6 +155,7 @@ namespace Concesionaria
             Double SaldoDeuda = 0;
             Double TotalCheoque = 0;
             Double TotalChequePagar = 0;
+            string DescripcionConcepto = "";
             string Concepto = "";
             cFunciones fun = new cFunciones();
             cPagoProveedor pago = new Clases.cPagoProveedor();
@@ -191,6 +192,7 @@ namespace Concesionaria
                 TotalChequePagar = fun.ToDouble(txtTotalChequeEmitido.Text);
             }
 
+            DescripcionConcepto = txtConcepto.Text;
             Concepto = "Pago Proveedor " + txtProveedor.Text;
             TotalEntrega = Efectivo + Tranferencia + Electronico + TotalCheoque + TotalChequePagar;
             Saldo = Total - TotalEntrega;
@@ -227,7 +229,7 @@ namespace Concesionaria
                    //esto eta de mas
                  //   CodPago = pago.Insertar(con, Transaccion, dpFecha.Value, Efectivo, Concepto, 0, null, CodCuentaProveedor, Efectivo, Tranferencia, Electronico);
                     //grabo la orden
-                    CodOrden = Orden.Insertar(con, Transaccion, dpFecha.Value, Efectivo, Tranferencia, Total, CodCuentaProveedor,TotalCheoque ,TotalChequePagar,Electronico );
+                    CodOrden = Orden.Insertar(con, Transaccion, dpFecha.Value, Efectivo, Tranferencia, Total, CodCuentaProveedor,TotalCheoque ,TotalChequePagar,Electronico, DescripcionConcepto);
                     //grabo el detalle 
                     for (int i = 0; i < Grilla.Rows.Count -1; i++)
                     {
@@ -548,6 +550,18 @@ namespace Concesionaria
       
             TotalEntrega = Efectivo + Tranferencia + Electronico + TotalCheoque + TotalChequePagar;
             txtTotalaPagar.Text = fun.SepararDecimales(TotalEntrega.ToString());
+        }
+
+        private void btnAgregarCheque_Click(object sender, EventArgs e)
+        {
+            //cero para saber que va a llegar desde
+            //orden de pago
+            Principal.CodChequePagar = 0;
+           
+            FrmRegistrarChequePagar frm = new FrmRegistrarChequePagar();
+            frm.FormClosing += new FormClosingEventHandler(ContinuarChequeEmitido);
+            frm.ShowDialog();
+
         }
     }
 }

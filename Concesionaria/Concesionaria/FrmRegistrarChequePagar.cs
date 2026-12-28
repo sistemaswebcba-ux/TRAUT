@@ -47,6 +47,13 @@ namespace Concesionaria
                 cChequesaPagar cheque = new cChequesaPagar();
                 cheque.InsertarCheque(NumeroCheque, Importe, CodBanco, Fecha, FechaVencimiento, CodCliente);
                 MessageBox.Show("Datos grabados correctamente", "Sistema");
+                if (Principal.CodChequePagar == 0)
+                {
+                    //viene de orden de pago 
+                    Int32 CodCheque = cheque.GetMaxCheque();
+                    Principal.CodChequePagar = CodCheque;
+                    this.Close();
+                }
             }
         }
 

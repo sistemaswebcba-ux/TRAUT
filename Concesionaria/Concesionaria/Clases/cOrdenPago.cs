@@ -9,11 +9,11 @@ namespace Concesionaria.Clases
 {
     public class cOrdenPago
     {
-        public Int32 Insertar(SqlConnection con, SqlTransaction Transaccion, DateTime Fecha,Double Efectivo,Double Tranferencia, Double Total, Int32 CodCuentaProveedor, Double ImporteChequeCobrar, Double ImporteChequePagar, Double Electronico)
+        public Int32 Insertar(SqlConnection con, SqlTransaction Transaccion, DateTime Fecha,Double Efectivo,Double Tranferencia, Double Total, Int32 CodCuentaProveedor, Double ImporteChequeCobrar, Double ImporteChequePagar, Double Electronico, string Concepto)
         {
             Int32 CodOrden = 0;
             string sql = "insert into OrdenPago(";
-            sql = sql + " Fecha,Efectivo,Tranferencia,Total,CodCuentaProveedor,ImporteChequeCobrar, ImporteChequePagar,Electronico)";
+            sql = sql + " Fecha,Efectivo,Tranferencia,Total,CodCuentaProveedor,ImporteChequeCobrar, ImporteChequePagar,Electronico,Concepto)";
             sql = sql + " values (" + "'" + Fecha.ToShortDateString() + "'";
             sql = sql + "," + Efectivo.ToString().Replace(",", ".");
             sql = sql + "," + Tranferencia.ToString().Replace(",", ".");
@@ -22,6 +22,7 @@ namespace Concesionaria.Clases
             sql = sql + "," + ImporteChequeCobrar.ToString().Replace(",", ".");
             sql = sql + "," + ImporteChequePagar.ToString().Replace(",", ".");
             sql = sql + "," + Electronico.ToString().Replace(",", ".");
+            sql = sql + "," + "'" + Concepto + "'";
             sql = sql + ")";
             CodOrden = cDb.EjecutarEscalarTransaccion(con, Transaccion, sql);
             return CodOrden;

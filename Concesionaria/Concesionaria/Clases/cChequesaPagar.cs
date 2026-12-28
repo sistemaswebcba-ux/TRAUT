@@ -173,5 +173,18 @@ namespace Concesionaria.Clases
             sql = sql + " where CodCheque =" + CodCheque.ToString();
             cDb.EjecutarNonQueryTransaccion(con, Transaccion, sql);
         }
+
+        public Int32 GetMaxCheque()
+        {
+            Int32 CodCheque = 0;
+            string sql = "";
+            sql = " select max(codcheque) as  CodCheque from ChequesPagar ";
+            DataTable trdo = cDb.ExecuteDataTable(sql);
+            if (trdo.Rows.Count >0)
+            {
+                CodCheque = Convert.ToInt32(trdo.Rows[0]["CodCheque"].ToString());
+            }
+            return CodCheque;
+        }
     }
 }

@@ -30,6 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmOrdenPago));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.txtTotalaPagar = new System.Windows.Forms.TextBox();
             this.btnRegistrar = new System.Windows.Forms.Button();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
@@ -50,6 +52,7 @@
             this.btnQuitarChequeCobrar = new System.Windows.Forms.Button();
             this.btnAgregarChequeCobrar = new System.Windows.Forms.Button();
             this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.btnAgregarCheque = new System.Windows.Forms.Button();
             this.txtTotalChequeEmitido = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
             this.GrillaChequePagar = new System.Windows.Forms.DataGridView();
@@ -69,8 +72,8 @@
             this.txtTotal = new System.Windows.Forms.TextBox();
             this.Grilla = new System.Windows.Forms.DataGridView();
             this.label2 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.txtTotalaPagar = new System.Windows.Forms.TextBox();
+            this.txtConcepto = new System.Windows.Forms.TextBox();
+            this.label12 = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
@@ -83,6 +86,8 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.txtConcepto);
+            this.groupBox1.Controls.Add(this.label12);
             this.groupBox1.Controls.Add(this.label11);
             this.groupBox1.Controls.Add(this.txtTotalaPagar);
             this.groupBox1.Controls.Add(this.btnRegistrar);
@@ -104,6 +109,26 @@
             this.groupBox1.TabIndex = 5;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Listado de Resumen Proveedor";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.Location = new System.Drawing.Point(373, 249);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(94, 17);
+            this.label11.TabIndex = 77;
+            this.label11.Text = "Total a Pagar";
+            // 
+            // txtTotalaPagar
+            // 
+            this.txtTotalaPagar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTotalaPagar.Location = new System.Drawing.Point(473, 249);
+            this.txtTotalaPagar.Name = "txtTotalaPagar";
+            this.txtTotalaPagar.ReadOnly = true;
+            this.txtTotalaPagar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.txtTotalaPagar.Size = new System.Drawing.Size(100, 23);
+            this.txtTotalaPagar.TabIndex = 78;
             // 
             // btnRegistrar
             // 
@@ -299,6 +324,7 @@
             // tabPage3
             // 
             this.tabPage3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
+            this.tabPage3.Controls.Add(this.btnAgregarCheque);
             this.tabPage3.Controls.Add(this.txtTotalChequeEmitido);
             this.tabPage3.Controls.Add(this.label9);
             this.tabPage3.Controls.Add(this.GrillaChequePagar);
@@ -313,6 +339,16 @@
             this.tabPage3.Size = new System.Drawing.Size(740, 123);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Cheques Emitidos";
+            // 
+            // btnAgregarCheque
+            // 
+            this.btnAgregarCheque.Image = ((System.Drawing.Image)(resources.GetObject("btnAgregarCheque.Image")));
+            this.btnAgregarCheque.Location = new System.Drawing.Point(183, 18);
+            this.btnAgregarCheque.Name = "btnAgregarCheque";
+            this.btnAgregarCheque.Size = new System.Drawing.Size(40, 29);
+            this.btnAgregarCheque.TabIndex = 104;
+            this.btnAgregarCheque.UseVisualStyleBackColor = true;
+            this.btnAgregarCheque.Click += new System.EventHandler(this.btnAgregarCheque_Click);
             // 
             // txtTotalChequeEmitido
             // 
@@ -337,13 +373,13 @@
             this.GrillaChequePagar.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.GrillaChequePagar.Location = new System.Drawing.Point(321, 9);
             this.GrillaChequePagar.Name = "GrillaChequePagar";
-            this.GrillaChequePagar.Size = new System.Drawing.Size(403, 104);
+            this.GrillaChequePagar.Size = new System.Drawing.Size(416, 104);
             this.GrillaChequePagar.TabIndex = 101;
             // 
             // btnBuscarChequeEmitido
             // 
             this.btnBuscarChequeEmitido.Image = global::Concesionaria.Properties.Resources.carpeta;
-            this.btnBuscarChequeEmitido.Location = new System.Drawing.Point(183, 18);
+            this.btnBuscarChequeEmitido.Location = new System.Drawing.Point(275, 53);
             this.btnBuscarChequeEmitido.Name = "btnBuscarChequeEmitido";
             this.btnBuscarChequeEmitido.Size = new System.Drawing.Size(40, 29);
             this.btnBuscarChequeEmitido.TabIndex = 100;
@@ -402,7 +438,8 @@
             // 
             this.txtProveedor.Location = new System.Drawing.Point(234, 27);
             this.txtProveedor.Name = "txtProveedor";
-            this.txtProveedor.Size = new System.Drawing.Size(196, 23);
+            this.txtProveedor.ReadOnly = true;
+            this.txtProveedor.Size = new System.Drawing.Size(165, 23);
             this.txtProveedor.TabIndex = 74;
             // 
             // label1
@@ -425,7 +462,7 @@
             // btnEliminar
             // 
             this.btnEliminar.Image = global::Concesionaria.Properties.Resources.cancel;
-            this.btnEliminar.Location = new System.Drawing.Point(516, 18);
+            this.btnEliminar.Location = new System.Drawing.Point(354, -7);
             this.btnEliminar.Name = "btnEliminar";
             this.btnEliminar.Size = new System.Drawing.Size(34, 30);
             this.btnEliminar.TabIndex = 53;
@@ -435,7 +472,7 @@
             // btnAbrirCompra
             // 
             this.btnAbrirCompra.Image = global::Concesionaria.Properties.Resources.carpeta;
-            this.btnAbrirCompra.Location = new System.Drawing.Point(476, 20);
+            this.btnAbrirCompra.Location = new System.Drawing.Point(314, 0);
             this.btnAbrirCompra.Name = "btnAbrirCompra";
             this.btnAbrirCompra.Size = new System.Drawing.Size(34, 30);
             this.btnAbrirCompra.TabIndex = 52;
@@ -446,11 +483,12 @@
             // btnBuscarCompra
             // 
             this.btnBuscarCompra.Image = global::Concesionaria.Properties.Resources.zoom;
-            this.btnBuscarCompra.Location = new System.Drawing.Point(436, 20);
+            this.btnBuscarCompra.Location = new System.Drawing.Point(394, -7);
             this.btnBuscarCompra.Name = "btnBuscarCompra";
             this.btnBuscarCompra.Size = new System.Drawing.Size(34, 30);
             this.btnBuscarCompra.TabIndex = 51;
             this.btnBuscarCompra.UseVisualStyleBackColor = true;
+            this.btnBuscarCompra.Visible = false;
             this.btnBuscarCompra.Click += new System.EventHandler(this.btnBuscarCompra_Click);
             // 
             // label4
@@ -480,7 +518,7 @@
             this.Grilla.Name = "Grilla";
             this.Grilla.ReadOnly = true;
             this.Grilla.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.Grilla.Size = new System.Drawing.Size(748, 176);
+            this.Grilla.Size = new System.Drawing.Size(744, 173);
             this.Grilla.TabIndex = 45;
             // 
             // label2
@@ -492,25 +530,22 @@
             this.label2.TabIndex = 40;
             this.label2.Text = "Fecha ";
             // 
-            // label11
+            // txtConcepto
             // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(373, 249);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(94, 17);
-            this.label11.TabIndex = 77;
-            this.label11.Text = "Total a Pagar";
+            this.txtConcepto.Location = new System.Drawing.Point(482, 27);
+            this.txtConcepto.Name = "txtConcepto";
+            this.txtConcepto.ReadOnly = true;
+            this.txtConcepto.Size = new System.Drawing.Size(279, 23);
+            this.txtConcepto.TabIndex = 80;
             // 
-            // txtTotalaPagar
+            // label12
             // 
-            this.txtTotalaPagar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTotalaPagar.Location = new System.Drawing.Point(473, 249);
-            this.txtTotalaPagar.Name = "txtTotalaPagar";
-            this.txtTotalaPagar.ReadOnly = true;
-            this.txtTotalaPagar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.txtTotalaPagar.Size = new System.Drawing.Size(100, 23);
-            this.txtTotalaPagar.TabIndex = 78;
+            this.label12.AutoSize = true;
+            this.label12.Location = new System.Drawing.Point(408, 30);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(68, 17);
+            this.label12.TabIndex = 79;
+            this.label12.Text = "Concepto";
             // 
             // FrmOrdenPago
             // 
@@ -581,5 +616,8 @@
         private System.Windows.Forms.TextBox txtCodChequeEmitido;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.TextBox txtTotalaPagar;
+        private System.Windows.Forms.Button btnAgregarCheque;
+        private System.Windows.Forms.TextBox txtConcepto;
+        private System.Windows.Forms.Label label12;
     }
 }
