@@ -563,5 +563,78 @@ namespace Concesionaria
             frm.ShowDialog();
 
         }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            cReporte reporte = new Clases.cReporte();
+            cFunciones fun = new Clases.cFunciones();
+            Double Efectivo = 0, Tranferencia = 0, Electronico = 0;
+            Double TotalCheoque = 0;
+
+            if (txtEfectivo.Text != "")
+                Efectivo = fun.ToDouble(txtEfectivo.Text);
+            
+            if (txtTranferencia.Text != "")            
+                Tranferencia = fun.ToDouble(txtTranferencia.Text);
+            
+            if (txtElectronico.Text != "")            
+                Electronico = fun.ToDouble(txtElectronico.Text);
+
+            if (txtTotalCheque.Text != "")            
+                TotalCheoque = fun.ToDouble(txtTotalCheque.Text);
+            
+
+            reporte.Borrar();
+            string Descripcion = "Orden de Pago Nro " + dpFecha.Value.ToShortDateString();
+            string Proveedor = txtProveedor.Text;
+            string DescripcionConcepto = txtConcepto.Text;
+            string Concepto = "";
+            string Importe = "";
+            string TextoEfectivo = "";
+            string TextoTranferencia = "";
+            string TextoElectronico = "";
+            string TextoTotalCheque = "";
+
+            if (Efectivo > 0)
+                TextoEfectivo = txtEfectivo.Text + " Efectivo ";
+
+            if (Tranferencia > 0)
+                TextoTranferencia = txtTranferencia.Text +  " Transferencia ";
+
+            if (Electronico > 0)
+                TextoElectronico = txtElectronico.Text + " Electronico ";
+
+            if (TotalCheoque > 0)
+                TextoTotalCheque = txtTotalCheque.Text + GetTextoCheque(1);
+
+            for (int i = 0; i < Grilla.Rows.Count -1 ; i++)
+            {
+                Concepto = Grilla.Rows[i].Cells[2].Value.ToString();   
+                Importe = Grilla.Rows[i].Cells[3].Value.ToString();
+                reporte.Insertar(i, Descripcion, Proveedor, DescripcionConcepto, Concepto, Importe, "", "", "", "", "", "", "", "", "");
+            }
+
+            FrmReporteOrdenPago frm = new FrmReporteOrdenPago();
+            frm.Show();
+
+        }
+
+        public string  GetTextoCheque (int NumeroGrilla)
+        {
+            string Texto = "";
+            string Numero = "";
+            if (NumeroGrilla ==1)
+            {
+                for (int i = 0; i < GrillaChequeCobrar.Rows.Count -1 ; i++)
+                {
+                    Numero = GrillaChequeCobrar.Rows[i].Cells[1].Value.ToString();
+                    if (i == 0)
+                        Texto = Numero;
+                    else
+                        Texto = Texto + " " + Numero;
+                }
+            }
+            return Texto;
+        }
     }
 }

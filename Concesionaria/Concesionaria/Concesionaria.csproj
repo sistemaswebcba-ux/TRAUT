@@ -1051,6 +1051,12 @@
     <Compile Include="FrmReporteListadoCheque.Designer.cs">
       <DependentUpon>FrmReporteListadoCheque.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmReporteOrdenPago.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReporteOrdenPago.Designer.cs">
+      <DependentUpon>FrmReporteOrdenPago.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmReporteProductos.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1809,6 +1815,9 @@
     <EmbeddedResource Include="FrmReporteListadoCheque.resx">
       <DependentUpon>FrmReporteListadoCheque.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmReporteOrdenPago.resx">
+      <DependentUpon>FrmReporteOrdenPago.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmReporteProductos.resx">
       <DependentUpon>FrmReporteProductos.cs</DependentUpon>
     </EmbeddedResource>
@@ -1998,6 +2007,7 @@
     <EmbeddedResource Include="Reportes\ReporteExcelStock.rdlc" />
     <EmbeddedResource Include="Reportes\ReporteGastosTransferencia.rdlc" />
     <EmbeddedResource Include="Reportes\ReporteListadoCliente.rdlc" />
+    <EmbeddedResource Include="Reportes\ReporteOrdenPago.rdlc" />
     <EmbeddedResource Include="Reportes\ReportePresupuesto.rdlc" />
     <EmbeddedResource Include="Reportes\ReportePresupuesto2.rdlc" />
     <EmbeddedResource Include="Reportes\ReporteProductos.rdlc" />
