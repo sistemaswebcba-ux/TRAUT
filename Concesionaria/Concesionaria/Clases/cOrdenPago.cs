@@ -111,5 +111,20 @@ namespace Concesionaria.Clases
             sql = sql + " and o.CodOrden =" + CodOrden.ToString();
             return cDb.ExecuteDataTable(sql);
         }
+
+        public Int32 GetMaxOrden()
+        {
+            Int32 CodOrden = 0;
+            string sql = "select max(CodOrden) as CodOrden from OrdenPago ";
+            DataTable trdo = cDb.ExecuteDataTable(sql);
+            if (trdo.Rows.Count >0)
+            {
+                if (trdo.Rows[0]["CodOrden"].ToString ()!="")
+                {
+                    CodOrden = Convert.ToInt32(trdo.Rows[0]["CodOrden"].ToString());
+                }
+            }
+            return CodOrden;
+        }
     }
 }

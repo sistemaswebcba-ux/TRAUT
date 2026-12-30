@@ -570,6 +570,8 @@ namespace Concesionaria
             cFunciones fun = new Clases.cFunciones();
             Double Efectivo = 0, Tranferencia = 0, Electronico = 0;
             Double TotalCheoque = 0;
+            Double TotalChequeEmitido = 0;
+            Int32 CodOrden = 0;
 
             if (txtEfectivo.Text != "")
                 Efectivo = fun.ToDouble(txtEfectivo.Text);
@@ -582,19 +584,28 @@ namespace Concesionaria
 
             if (txtTotalCheque.Text != "")            
                 TotalCheoque = fun.ToDouble(txtTotalCheque.Text);
-            
+
+            if (txtTotalChequeEmitido.Text != "")
+                TotalChequeEmitido = fun.ToDouble(txtTotalChequeEmitido.Text);
+
+
+            cOrdenPago Orden = new cOrdenPago();
+            CodOrden = Orden.GetMaxOrden();
+            //le sum o uno ya que es el proximo a ejecutar
+            CodOrden = CodOrden + 1;
 
             reporte.Borrar();
-            string Descripcion = "Orden de Pago Nro " + dpFecha.Value.ToShortDateString();
-            string Proveedor = txtProveedor.Text;
-            string DescripcionConcepto = txtConcepto.Text;
+            string Descripcion = "Orden de Pago Nro " + CodOrden.ToString () + " " + dpFecha.Value.ToShortDateString();
+            string Proveedor ="Proveedor " + txtProveedor.Text;
+            string DescripcionConcepto ="Concepto " + txtConcepto.Text;
             string Concepto = "";
             string Importe = "";
             string TextoEfectivo = "";
             string TextoTranferencia = "";
             string TextoElectronico = "";
             string TextoTotalCheque = "";
-
+            String TextoChequeEmitido = "";
+            
             if (Efectivo > 0)
                 TextoEfectivo = txtEfectivo.Text + " Efectivo ";
 
@@ -605,13 +616,21 @@ namespace Concesionaria
                 TextoElectronico = txtElectronico.Text + " Electronico ";
 
             if (TotalCheoque > 0)
-                TextoTotalCheque = txtTotalCheque.Text + GetTextoCheque(1);
+            {
+                TextoTotalCheque = txtTotalCheque.Text + " Cheque Recibido " + " " + GetTextoCheque(1);
+                //TextoChequeCobrar = txtTotalCheque.Text + " " + GetTextoCheque(1);
+            }
+
+            if (TotalChequeEmitido>0)
+            {
+                TextoChequeEmitido = txtTotalChequeEmitido.Text  + " Cheque Emitido " + GetTextoCheque(2);
+            }
 
             for (int i = 0; i < Grilla.Rows.Count -1 ; i++)
             {
                 Concepto = Grilla.Rows[i].Cells[2].Value.ToString();   
                 Importe = Grilla.Rows[i].Cells[3].Value.ToString();
-                reporte.Insertar(i, Descripcion, Proveedor, DescripcionConcepto, Concepto, Importe, "", "", "", "", "", "", "", "", "");
+                reporte.Insertar(i, Descripcion, Proveedor, DescripcionConcepto, Concepto, Importe, TextoEfectivo, TextoTranferencia , TextoElectronico , TextoTotalCheque, TextoChequeEmitido, "", "", "", "");
             }
 
             FrmReporteOrdenPago frm = new FrmReporteOrdenPago();
@@ -634,6 +653,19 @@ namespace Concesionaria
                         Texto = Texto + " " + Numero;
                 }
             }
+
+            if (NumeroGrilla == 2)
+            {  
+                for (int i = 0; i < GrillaChequePagar.Rows.Count - 1; i++)
+                {
+                    Numero = GrillaChequePagar.Rows[i].Cells[1].Value.ToString();
+                    if (i == 0)
+                        Texto = Numero;
+                    else
+                        Texto = Texto + " " + Numero;
+                }
+            }
+
             return Texto;
         }
     }
