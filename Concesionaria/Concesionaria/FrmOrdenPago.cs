@@ -195,8 +195,13 @@ namespace Concesionaria
             DescripcionConcepto = txtConcepto.Text;
             Concepto = "Pago Proveedor " + txtProveedor.Text;
             TotalEntrega = Efectivo + Tranferencia + Electronico + TotalCheoque + TotalChequePagar;
+            if (Saldo <0)
+            {
+                MessageBox.Show("El importe a pagar supera la deuda ");
+                return;
+            }
             Saldo = Total - TotalEntrega;
-            if (Saldo ==0)
+            if (Saldo >=0)
             {
                 SqlConnection con = new SqlConnection();
                 con.ConnectionString = Clases.cConexion.Cadenacon();
@@ -237,7 +242,17 @@ namespace Concesionaria
                         Importe = fun.ToDouble(Grilla.Rows[i].Cells[3].Value.ToString());
                         Orden.InsertarDetalle(con, Transaccion, CodOrden, CodDeuda,Importe);
                         SaldoDeuda = fun.ToDouble(Grilla.Rows[i].Cells[4].Value.ToString());
-                        Deuda.ActualizarSaldo(con, Transaccion, CodDeuda, SaldoDeuda, CodPago);
+                        if (TotalEntrega >= SaldoDeuda)
+                        {
+                            Deuda.ActualizarSaldo(con, Transaccion, CodDeuda, SaldoDeuda, CodPago);
+                            TotalEntrega = TotalEntrega - SaldoDeuda;
+                        }
+                        else
+                        {
+                            Deuda.ActualizarSaldo(con, Transaccion, CodDeuda, TotalEntrega, CodPago);
+                            TotalEntrega = 0;
+                        }
+                        
                     }
 
                     //grabo los cheques a cobrrar
@@ -283,8 +298,7 @@ namespace Concesionaria
                     MessageBox.Show("Hubo un error en el proceso de grabacion");
                     MessageBox.Show(ex.Message.ToString()); 
                     Transaccion.Rollback();
-                    con.Close();
-                   
+                    con.Close();                
                 }
             }
 

@@ -223,7 +223,7 @@ namespace Concesionaria.Clases
             {
                 sql = sql + " and c.CodCuenta = " + CodCuenta.ToString();
             }
-            sql = sql + " order by CodDeuda Desc ";
+            sql = sql + " order by CodDeuda asc ";
             return cDb.ExecuteDataTable(sql);
         }
 
